@@ -1,7 +1,11 @@
+import { Header } from "../../components/Common";
+
 export default function Order() {
   return (
     <>
-      <h1>Order Component</h1>
+      <Header>
+        <p>주문 완료</p>
+      </Header>
     </>
   );
 }

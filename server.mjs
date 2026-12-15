@@ -257,7 +257,6 @@ const options = [
     id: 1,
     name: "온도",
     labels: ["HOT", "ICE"],
-    icons: ["/public/hot.png", "/public/ice.png"],
     prices: [0, 0],
     require: true,
     // 단일 선택
@@ -273,7 +272,6 @@ const options = [
     // 단일 선택
     maxSelect: 1,
     default: "Regular",
-    iconImg: ["/public/regularCup.png", "/public/largeCup.png"],
   },
   {
     id: 3,
@@ -364,14 +362,6 @@ const options = [
     // 다중 선택
     maxSelect: 3,
     default: "",
-    iconImg: [
-      "/public/cheese.png",
-      "/public/lettuce.png",
-      "/public/egg.png",
-      "/public/tomato.png",
-      "/public/pineapple.png",
-      "/public/bacon.png",
-    ],
   },
   {
     id: 12,

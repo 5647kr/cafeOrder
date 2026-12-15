@@ -24,3 +24,7 @@ html {
 button {
   cursor: pointer;
 }
+
+svg {
+  stroke-width: 1px;
+}
