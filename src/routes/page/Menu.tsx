@@ -1,10 +1,39 @@
 import { Link } from "react-router";
-import { Header } from "../../components/Common";
+import { Header, Wrap } from "../../components/Common";
 import { CircleChevronLeft, ShoppingCart } from "lucide-react";
 import useCartStore from "../../store/useCartStore";
+import { useEffect, useState } from "react";
+import { fetchCategory, fetchMenus } from "../../api/fetchAPI";
+import useCategoryStore from "../../store/useCategoryStore";
+import MenuItem from "../../components/MenuItem";
 
 export default function Menu() {
   const cartMenu = useCartStore((state) => state.cartMenu);
+  const category = useCategoryStore((state) => state.category);
+  const setCategory = useCategoryStore((state) => state.setCategory);
+
+  const [menus, setMenus] = useState<Menus[]>([]);
+  const [categories, setCategories] = useState<Categories[]>([]);
+  // const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const [menuData, categoryData] = await Promise.all([
+          fetchMenus(),
+          fetchCategory(),
+        ]);
+
+        setMenus(menuData);
+        setCategories(categoryData);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+    fetchData();
+  }, []);
+
+  const filteredMenus = menus.filter((menu) => menu.category === category);
   return (
     <>
       <Header>
@@ -21,6 +50,34 @@ export default function Menu() {
           <ShoppingCart />
         </Link>
       </Header>
+
+      {/* 카테고리 선택 */}
+      <section className="bg-(--secondary) p-5 flex gap-2">
+        {categories.map((ct) => (
+          <button
+            key={ct}
+            type="button"
+            className={`w-full py-2 font-bold ${ct === category ? "bg-(--accent) text-(--text)" : "bg-(--bg) text-(--text-sub)"}`}
+            onClick={() => setCategory(ct)}>
+            {ct}
+          </button>
+        ))}
+      </section>
+
+      <Wrap>
+        {/* 메뉴 */}
+        <section className="py-10">
+          <ul className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+            {filteredMenus.map((menu) => (
+              <li>
+                <Link to={`/menu/${menu.id}`}>
+                  <MenuItem menu={menu} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </Wrap>
     </>
   );
 }

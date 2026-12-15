@@ -2,6 +2,8 @@ import { create } from "zustand";
 
 interface UseCartStore {
   orderType: string;
+  cartMenu: CartMenu[];
+  orderMenu: CartMenu[];
 
   setOrderType: (type: string) => void;
 }

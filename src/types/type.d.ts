@@ -1,4 +1,4 @@
-type Categories = string[];
+type Categories = string;
 
 interface Menus {
   id: number;
