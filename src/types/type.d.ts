@@ -1,7 +1,7 @@
 type Categories = string;
 
 interface Menus {
-  id: number;
+  id: string;
   category: string;
   title: string;
   price: number;
@@ -23,6 +23,13 @@ interface Options {
   default: string;
 }
 
+interface InitOpts {
+  id: number;
+  name: string;
+  labels: string[];
+  prices: number[];
+}
+
 interface CartMenu {
   id: string;
   title: string;
@@ -35,6 +42,6 @@ interface CartMenu {
 interface SelectOpts {
   id: number;
   name: string;
-  lables: string[];
+  labels: string[];
   prices: number[];
 }

@@ -1,4 +1,4 @@
-import { priceFormate } from "../lib/priceFormate";
+import { priceFormate } from "../lib/priceFuc";
 
 export default function MenuItem({ menu }: { menu: Menus }) {
   return (
@@ -12,9 +12,7 @@ export default function MenuItem({ menu }: { menu: Menus }) {
       </div>
       <div className="bg-(--bg-disabled) p-2 flex flex-col justify-center items-center gap-2">
         <h2 className="text-center text-(--text-sub)">{menu.title}</h2>
-        <strong className="text-xl">
-          {priceFormate(menu.price)}
-        </strong>
+        <strong className="text-xl">{priceFormate(menu.price)}</strong>
       </div>
     </article>
   );

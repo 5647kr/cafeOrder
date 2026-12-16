@@ -10,6 +10,16 @@ export async function fetchMenus(): Promise<Menus[]> {
   return data;
 }
 
+export async function fetchMenu(id: string): Promise<Menu> {
+  const response = await fetch(`${BASEURL}/menu/${id}`);
+
+  if (!response.ok) throw new Error("Failed to Fetch Data");
+
+  const data: Menu = await response.json();
+
+  return data;
+}
+
 export async function fetchCategory(): Promise<Categories[]> {
   const response = await fetch(`${BASEURL}/categories`);
 
