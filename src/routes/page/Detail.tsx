@@ -12,7 +12,7 @@ export default function Detail() {
 
   const cartMenu = useCartStore((state) => state.cartMenu);
   const setCartMenu = useCartStore((state) => state.setCartMenu);
-  
+
   const [menu, setMenu] = useState<Menu | null>(null);
   const [amount, setAmount] = useState(1);
   // 화면 출력용 opts
@@ -96,7 +96,7 @@ export default function Detail() {
         // 선택한거 보다 더 많이 있는지
         const isMaxSelected = option.labels.length >= maxSelect;
 
-        if (isMaxSelected) {
+        if (maxSelect === 1) {
           return {
             ...option,
             labels: [label],
@@ -123,7 +123,7 @@ export default function Detail() {
   const handleAddCart = () => {
     if (menu) {
       const addMenu = {
-        id: `cart-${cartMenu.length + 1}`,
+        id: crypto.randomUUID(),
         title: menu.title,
         price: menu.price,
         amount: amount,
