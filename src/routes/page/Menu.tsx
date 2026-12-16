@@ -17,7 +17,7 @@ export default function Menu() {
   // const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    async function fetchData() {
+    const fetchData = async () => {
       try {
         const [menuData, categoryData] = await Promise.all([
           fetchMenus(),
@@ -29,7 +29,8 @@ export default function Menu() {
       } catch (error) {
         console.error(error);
       }
-    }
+    };
+
     fetchData();
   }, []);
 
@@ -69,7 +70,7 @@ export default function Menu() {
         <section className="py-10">
           <ul className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
             {filteredMenus.map((menu) => (
-              <li>
+              <li key={menu.id}>
                 <Link to={`/menu/${menu.id}`}>
                   <MenuItem menu={menu} />
                 </Link>

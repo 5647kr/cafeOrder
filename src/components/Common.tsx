@@ -13,3 +13,13 @@ export function Wrap({ children }: { children: React.ReactNode }) {
     <main className="w-full max-w-7xl mx-auto px-2 flex-1">{children}</main>
   );
 }
+
+export function Footer({ children }: { children: React.ReactNode }) {
+  return (
+    <footer className="bg-(--frame) sticky bottom-0 left-0 w-full">
+      <div className="w-full max-w-7xl mx-auto p-5 text-(--bg) flex justify-between items-center">
+        {children}
+      </div>
+    </footer>
+  );
+}
