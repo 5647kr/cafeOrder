@@ -25,8 +25,6 @@ export default function Cart() {
     fetchCartPrice();
   }, [cartMenu]);
 
-  console.log(cartMenu)
-
   return (
     <>
       <Header>

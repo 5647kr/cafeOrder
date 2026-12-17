@@ -5,6 +5,7 @@ import useCartStore from "../../store/useCartStore";
 import { useEffect, useState } from "react";
 import { fetchMenu, fetchOptions } from "../../api/fetchAPI";
 import { priceCalculate, priceFormate } from "../../lib/priceFuc";
+import { DetailSkeleton } from "../../components/Skeleton";
 
 export default function Detail() {
   const { id } = useParams();
@@ -67,7 +68,7 @@ export default function Detail() {
     };
 
     fetchData();
-  }, [id]);
+  }, [id, navigate]);
 
   // 수량 조절 함수
   const handleIncreaseAmount = () => {
@@ -154,10 +155,11 @@ export default function Detail() {
         </Link>
       </Header>
 
-      <Wrap>
-        {isLoading || (!menu && <h1>로딩중...</h1>)}
-        {!isLoading && menu && (
-          <>
+      {isLoading || !menu ? (
+        <DetailSkeleton category={menu?.category ?? "커피"} />
+      ) : (
+        <>
+          <Wrap>
             {/* 기본 정보 */}
             <section className="py-5">
               <div>
@@ -200,7 +202,21 @@ export default function Detail() {
             <section>
               {defaultOpts.map((option) => (
                 <div key={option.id} className="py-5">
-                  <h2>{option.name}</h2>
+                  <div className="flex justify-between items-center">
+                    <div className="flex items-center gap-4">
+                      <h2>{option.name}</h2>
+                      <span
+                        className={`text-sm p-1 ${option.require ? "border border-(--secondary) bg-(--secondary) text-(--bg)" : "border border-(--secondary) bg-(--bg) text-(--text)"}`}>
+                        {option.require ? "필수" : "선택"}
+                      </span>
+                    </div>
+                    {option.maxSelect > 1 && (
+                      <p className="text-sm text-(--accent) font-bold">
+                        최대 {option.maxSelect}개 선택
+                      </p>
+                    )}
+                  </div>
+
                   {/* 옵션 */}
                   <ul className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 mt-2">
                     {option.labels.map((label, index) => {
@@ -231,14 +247,9 @@ export default function Detail() {
                 </div>
               ))}
             </section>
-          </>
-        )}
-      </Wrap>
+          </Wrap>
 
-      <Footer>
-        {isLoading || (!menu && <h1>로딩중</h1>)}
-        {!isLoading && menu && (
-          <>
+          <Footer>
             <div>
               <h3 className="text-(--text-disabled)">합계금액</h3>
               <strong className="text-lg">
@@ -262,9 +273,9 @@ export default function Detail() {
                 담기
               </button>
             </div>
-          </>
-        )}
-      </Footer>
+          </Footer>
+        </>
+      )}
     </>
   );
 }
