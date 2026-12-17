@@ -39,3 +39,19 @@ export async function fetchOptions(): Promise<Options[]> {
 
   return data;
 }
+
+export async function fetchCartTotal(cartMenu: CartMenu[]) {
+  const response = await fetch("/api/cart/total", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ cartMenu }),
+  });
+
+  if (!response.ok) {
+    throw new Error("총 금액 계산 실패");
+  }
+
+  return response.json();
+}

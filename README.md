@@ -1,75 +1,27 @@
-# React + TypeScript + Vite
+- 문제점1
+  - 문제점: 카트에 메뉴를 담았는데 같은 메뉴에 다른 옵션을 선택했을때, 장바구니 담은 식별자를 메뉴id로 설정한 결과 삭제 할때 다른 옵션인데도 같이 삭제되는 문제가 발생
+  - 해결책: 장바구니 식별자를 메뉴 id가 아닌 카트용 식별자를 생성해 처리함
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- 문제점2
+  - 문제점: 메뉴를 장바구니에 담고 같은 메뉴 같은 옵션을 다시 담을 경우 장바구니에서 합쳐지지 않고 개별 아이템으로 장바구니에 저장됨
+  - 해결책: 저장 전 같은 메뉴 같은 옵션인지 검사 후 동일할 경우 수량만 증가하도록 수정
 
-Currently, two official plugins are available:
+- 문제점3
+  - 문제점: 옵션 선택시 최대 선택수를 넘어갈 경우 초기화 되는 경우 발생
+  - 해결책: 조건문을 추가해 수정
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- 문제점4
+  - 문제점: 카트에 담긴 개별 식별자 ID를 cart-cartMenu.length로 지정함
+  ```
+  [cart-1]
+  신메뉴 추가
+  [cart-1, cart-2]
+  신메뉴 추가
+  [cart-1, cart-2, cart-3]
+  cart-2 삭제
+  [cart-1, cart-3]
+  신메뉴 추가
+  [cart-1, cart-3, cart-3]
+  ID값 중복
+  ```
+  - 해결법: cart-cartMenu.length 대신 UUID 사용
