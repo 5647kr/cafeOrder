@@ -1,38 +1,42 @@
 import { Link } from "react-router";
-import { Header, Wrap } from "../../components/Common";
+import { Header, Wrap, Footer } from "../../components/Common";
 import { CircleChevronLeft, ShoppingCart } from "lucide-react";
 import useCartStore from "../../store/useCartStore";
 import { useEffect, useState } from "react";
-import { fetchCategory, fetchMenus } from "../../api/fetchAPI";
+import { fetchCartTotal, fetchCategory, fetchMenus } from "../../api/fetchAPI";
 import useCategoryStore from "../../store/useCategoryStore";
 import MenuItem from "../../components/MenuItem";
+import { priceFormate } from "../../lib/priceFuc";
 
 export default function Menu() {
   const cartMenu = useCartStore((state) => state.cartMenu);
   const category = useCategoryStore((state) => state.category);
   const setCategory = useCategoryStore((state) => state.setCategory);
+  const resetCartMenu = useCartStore((state) => state.resetCartMenu);
 
   const [menus, setMenus] = useState<Menus[]>([]);
   const [categories, setCategories] = useState<Categories[]>([]);
-  // const [isLoading, setIsLoading] = useState(true);
+  const [cartTotalPrice, setCartTotalPrice] = useState(0);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [menuData, categoryData] = await Promise.all([
+        const [menuData, categoryData, priceData] = await Promise.all([
           fetchMenus(),
           fetchCategory(),
+          fetchCartTotal(cartMenu),
         ]);
 
         setMenus(menuData);
         setCategories(categoryData);
+        setCartTotalPrice(priceData.totalPrice);
       } catch (error) {
         console.error(error);
       }
     };
 
     fetchData();
-  }, []);
+  }, [cartMenu]);
 
   const filteredMenus = menus.filter((menu) => menu.category === category);
   return (
@@ -58,7 +62,7 @@ export default function Menu() {
           <button
             key={ct}
             type="button"
-            className={`w-full py-2 font-bold ${ct === category ? "bg-(--accent) text-(--text)" : "bg-(--bg) text-(--text-sub)"}`}
+            className={`w-full py-3 font-bold ${ct === category ? "bg-(--accent) text-(--text)" : "bg-(--bg) text-(--text-sub)"}`}
             onClick={() => setCategory(ct)}>
             {ct}
           </button>
@@ -79,6 +83,34 @@ export default function Menu() {
           </ul>
         </section>
       </Wrap>
+
+      <Footer>
+        <div className="flex gap-4">
+          <div>
+            <h3 className="text-(--text-disabled)">주문수량</h3>
+            <strong className="text-lg">{cartMenu.length}</strong>
+          </div>
+          <div>
+            <h3 className="text-(--text-disabled)">합계금액</h3>
+            <strong className="text-lg">
+              {priceFormate(cartTotalPrice)}원
+            </strong>
+          </div>
+        </div>
+        <div>
+          <button
+            type="button"
+            className="border border-(--bg) bg-(--bg) text-(--cancel) py-2 px-4"
+            onClick={resetCartMenu}>
+            전체 취소
+          </button>
+          <button
+            type="button"
+            className="border border-(--bg) text-(--bg) py-2 px-4 ml-2">
+            결제
+          </button>
+        </div>
+      </Footer>
     </>
   );
 }
