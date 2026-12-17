@@ -4,7 +4,6 @@ import { createJSONStorage, persist } from "zustand/middleware";
 interface UseCartStore {
   orderType: string;
   cartMenu: CartMenu[];
-  orderMenu: CartMenu[];
 
   setOrderType: (type: string) => void;
   setCartMenu: (menu: CartMenu) => void;
@@ -20,7 +19,6 @@ export const useCartStore = create<UseCartStore>()(
       // 매장인지 포장인지
       orderType: "",
       cartMenu: [],
-      orderMenu: [],
 
       setOrderType: (type) => set({ orderType: type }),
 

@@ -46,6 +46,7 @@
  */
 
 import { Hono } from "hono";
+import { calculateTotalPrice } from "/src/lib/priceFuc.ts";
 
 const categories = ["커피", "음료", "디저트"];
 
@@ -429,11 +430,12 @@ app.post("/api/orders", async (c) => {
   const body = await c.req.json();
 
   const orderId = crypto.randomUUID();
+  const totalPrice = calculateTotalPrice(body.items);
 
   const order = {
     orderId,
     orderNumber: String(orders.size + 1).padStart(3, "0"),
-    totalPrice: body.totalPrice,
+    totalPrice,
     items: body.items,
     createdAt: new Date().toISOString(),
   };
@@ -497,17 +499,7 @@ app.get("/api/orders/:orderId", (c) => {
 app.post("/api/cart/total", async (c) => {
   const { cartMenu } = await c.req.json();
 
-  const totalPrice = cartMenu.reduce((total, menu) => {
-    // 선택 옵션 가격 합계
-    const optionPrice = menu.selectOpt.reduce((sum, opt) => {
-      return sum + opt.prices.reduce((priceSum, price) => priceSum + price, 0);
-    }, 0);
-
-    // (상품 가격 + 옵션 가격) × 수량
-    const menuTotal = (menu.price + optionPrice) * menu.amount;
-
-    return total + menuTotal;
-  }, 0);
+  const totalPrice = calculateTotalPrice(cartMenu);
 
   return c.json({ totalPrice });
 });

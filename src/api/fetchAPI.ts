@@ -55,3 +55,37 @@ export async function fetchCartTotal(cartMenu: CartMenu[]) {
 
   return response.json();
 }
+
+export async function requestOrder(order: CartMenu[]): Promise<Order> {
+  console.log(order);
+  const response = await fetch(`${BASEURL}/orders`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      items: order,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("주문에 실패했습니다.");
+  }
+
+  const data = await response.json();
+
+  return {
+    status: response.status,
+    data,
+  };
+}
+
+export async function fetchOrder(orderId: string) {
+  const response = await fetch(`${BASEURL}/orders/${orderId}`);
+
+  if (!response.ok) throw new Error("Failed to Fetch OrderData");
+
+  const data = await response.json();
+
+  return data;
+}
