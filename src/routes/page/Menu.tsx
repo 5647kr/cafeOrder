@@ -1,35 +1,31 @@
 import { Link } from "react-router";
-import { Header, Wrap, Footer } from "../../components/Common";
+import { Header, Wrap } from "../../components/Common";
 import { CircleChevronLeft, ShoppingCart } from "lucide-react";
 import useCartStore from "../../store/useCartStore";
 import { useEffect, useState } from "react";
-import { fetchCartTotal, fetchCategory, fetchMenus } from "../../api/fetchAPI";
+import { fetchCategory, fetchMenus } from "../../api/fetchAPI";
 import useCategoryStore from "../../store/useCategoryStore";
 import MenuItem from "../../components/MenuItem";
-import { priceFormate } from "../../lib/priceFuc";
+import OrderFooter from "../../components/OrderFooter";
 
 export default function Menu() {
   const cartMenu = useCartStore((state) => state.cartMenu);
   const category = useCategoryStore((state) => state.category);
   const setCategory = useCategoryStore((state) => state.setCategory);
-  const resetCartMenu = useCartStore((state) => state.resetCartMenu);
 
   const [menus, setMenus] = useState<Menus[]>([]);
   const [categories, setCategories] = useState<Categories[]>([]);
-  const [cartTotalPrice, setCartTotalPrice] = useState(0);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [menuData, categoryData, priceData] = await Promise.all([
+        const [menuData, categoryData] = await Promise.all([
           fetchMenus(),
           fetchCategory(),
-          fetchCartTotal(cartMenu),
         ]);
 
         setMenus(menuData);
         setCategories(categoryData);
-        setCartTotalPrice(priceData.totalPrice);
       } catch (error) {
         console.error(error);
       }
@@ -84,33 +80,7 @@ export default function Menu() {
         </section>
       </Wrap>
 
-      <Footer>
-        <div className="flex gap-4">
-          <div>
-            <h3 className="text-(--text-disabled)">주문수량</h3>
-            <strong className="text-lg">{cartMenu.length}</strong>
-          </div>
-          <div>
-            <h3 className="text-(--text-disabled)">합계금액</h3>
-            <strong className="text-lg">
-              {priceFormate(cartTotalPrice)}원
-            </strong>
-          </div>
-        </div>
-        <div>
-          <button
-            type="button"
-            className="border border-(--bg) bg-(--bg) text-(--cancel) py-2 px-4"
-            onClick={resetCartMenu}>
-            전체 취소
-          </button>
-          <button
-            type="button"
-            className="border border-(--bg) text-(--bg) py-2 px-4 ml-2">
-            결제
-          </button>
-        </div>
-      </Footer>
+      <OrderFooter />
     </>
   );
 }

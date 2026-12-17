@@ -84,3 +84,65 @@ export function DetailSkeleton({ category }: { category: string }) {
     </>
   );
 }
+
+export function OrderSkeleton() {
+  return (
+    <>
+      <Wrap>
+        <section className="py-5 w-1/2 flex flex-col items-center mx-auto gap-4">
+          <strong className="text-3xl">주문이 완료되었습니다.</strong>
+
+          {/* 주요 정보 */}
+          <div className="w-full bg-(--secondary) text-(--bg) p-5 flex flex-col items-center gap-2">
+            {/* 매장 or 포장 */}
+            <div className="bg-(--accent-sub) w-26.5 h-11" />
+            <h1>주문번호</h1>
+            <strong className="text-3xl">Order-000</strong>
+            예상 대기시간 약 5분
+          </div>
+
+          {/* 주문 내역 */}
+          <div className="w-full border border-(--border) p-5">
+            {/* 이용방법 */}
+            <div className="flex justify-between items-center py-2">
+              <h2 className="text-(--text-sub)">이용방법</h2>
+              <div className="bg-(--text-disabled) w-7.5 h-7 animate-pulse" />
+            </div>
+            {/* 주문 내역 */}
+            <div className="border-t border-b-2 border-(--border) py-2">
+              <ul className="flex flex-col gap-2">
+                {Array.from({ length: 3 }).map((_, index) => (
+                  <li key={index} className="flex justify-between items-center">
+                    <div className="bg-(--text-disabled) w-25 h-6 animate-pulse" />
+                    <div className="bg-(--text-disabled) w-25 h-7 animate-pulse" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {/* 총 결제 금액 */}
+            <div className="py-2 flex justify-between items-center">
+              <h2 className="text-xl font-bold">합계금액</h2>
+              <div className="bg-(--text-disabled) w-25 h-8 animate-pulse" />
+            </div>
+          </div>
+
+          {/* 안내문 */}
+          <div>
+            <p className="text-(--text-sub) text-sm text-center">
+              번호가 호출되면 픽업대에서 받아가세요.
+            </p>
+            <p className="text-(--text-sub) text-sm text-center">
+              10초 후 처음 화면으로 돌아갑니다.
+            </p>
+          </div>
+        </section>
+      </Wrap>
+
+      <Footer>
+        <div className="border border-(--bg) text-(--bg) py-2 px-4 ml-auto">
+          처음으로
+        </div>
+      </Footer>
+    </>
+  );
+}

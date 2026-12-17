@@ -1,29 +1,12 @@
 import { Link } from "react-router";
-import { Header, Wrap, Footer } from "../../components/Common";
+import { Header, Wrap } from "../../components/Common";
 import { CircleChevronLeft, ShoppingCart } from "lucide-react";
 import useCartStore from "../../store/useCartStore";
 import { CartItem } from "../../components/CartItem";
-import { useEffect, useState } from "react";
-import { priceFormate } from "../../lib/priceFuc";
-import { fetchCartTotal } from "../../api/fetchAPI";
+import OrderFooter from "../../components/OrderFooter";
 
 export default function Cart() {
   const cartMenu = useCartStore((state) => state.cartMenu);
-  const resetCartMenu = useCartStore((state) => state.resetCartMenu);
-  const [cartTotalPrice, setCartTotalPrice] = useState(0);
-
-  useEffect(() => {
-    const fetchCartPrice = async () => {
-      try {
-        const data = await fetchCartTotal(cartMenu);
-
-        setCartTotalPrice(data.totalPrice);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-    fetchCartPrice();
-  }, [cartMenu]);
 
   return (
     <>
@@ -70,33 +53,7 @@ export default function Cart() {
         )}
       </Wrap>
 
-      <Footer>
-        <div className="flex gap-4">
-          <div>
-            <h3 className="text-(--text-disabled)">주문수량</h3>
-            <strong className="text-lg">{cartMenu.length}</strong>
-          </div>
-          <div>
-            <h3 className="text-(--text-disabled)">합계금액</h3>
-            <strong className="text-lg">
-              {priceFormate(cartTotalPrice)}원
-            </strong>
-          </div>
-        </div>
-        <div>
-          <button
-            type="button"
-            className="border border-(--bg) bg-(--bg) text-(--cancel) py-2 px-4"
-            onClick={resetCartMenu}>
-            전체 취소
-          </button>
-          <button
-            type="button"
-            className="border border-(--bg) text-(--bg) py-2 px-4 ml-2">
-            결제
-          </button>
-        </div>
-      </Footer>
+      <OrderFooter />
     </>
   );
 }

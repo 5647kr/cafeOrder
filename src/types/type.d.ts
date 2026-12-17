@@ -45,3 +45,19 @@ interface SelectOpts {
   labels: string[];
   prices: number[];
 }
+
+interface Order {
+  status: number;
+  data: {
+    message: string;
+    order: OrderMenu;
+  };
+}
+
+interface OrderMenu {
+  orderId: string;
+  orderNumber: string;
+  totalPrice: number;
+  items: CartMenu[];
+  createdAt: string;
+}
