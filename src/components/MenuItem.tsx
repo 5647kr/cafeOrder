@@ -10,9 +10,11 @@ export default function MenuItem({ menu }: { menu: Menus }) {
           className="aspect-square object-contain"
         />
       </div>
-      <div className="bg-(--bg-disabled) p-2 flex flex-col justify-center items-center gap-2">
-        <h2 className="text-center text-(--text-sub)">{menu.title}</h2>
-        <strong className="text-xl">{priceFormate(menu.price)}</strong>
+      <div className="border-t border-(--border) py-2 px-4 text-center">
+        <div>
+          <h2 className="text-center text-(--text-sub) mb-2">{menu.title}</h2>
+          <strong className="text-xl">{priceFormate(menu.price)}원</strong>
+        </div>
       </div>
     </article>
   );
