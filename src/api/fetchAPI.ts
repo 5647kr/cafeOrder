@@ -57,7 +57,6 @@ export async function fetchCartTotal(cartMenu: CartMenu[]) {
 }
 
 export async function requestOrder(order: CartMenu[]): Promise<Order> {
-  console.log(order);
   const response = await fetch(`${BASEURL}/orders`, {
     method: "POST",
     headers: {

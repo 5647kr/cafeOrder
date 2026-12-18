@@ -10,7 +10,7 @@ export function Header({ children }: { children: React.ReactNode }) {
 
 export function Wrap({ children }: { children: React.ReactNode }) {
   return (
-    <main className="w-full max-w-7xl mx-auto px-2 flex-1">{children}</main>
+    <section className="w-full max-w-7xl mx-auto px-2 flex-1">{children}</section>
   );
 }
 

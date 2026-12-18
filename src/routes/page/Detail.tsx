@@ -1,6 +1,12 @@
 import { Link, useNavigate, useParams } from "react-router";
-import { Header, Wrap, Footer } from "../../components/Common";
-import { CircleChevronLeft, Minus, Plus, ShoppingCart } from "lucide-react";
+import { Header } from "../../components/Common";
+import {
+  Check,
+  CircleChevronLeft,
+  Minus,
+  Plus,
+  ShoppingCart,
+} from "lucide-react";
 import useCartStore from "../../store/useCartStore";
 import { useEffect, useState } from "react";
 import { fetchMenu, fetchOptions } from "../../api/fetchAPI";
@@ -23,6 +29,7 @@ export default function Detail() {
   // 선택한 opts
   const [selectedOpts, setSelectedOpts] = useState<InitOpts[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [showPopup, setShowPopup] = useState(false);
 
   useEffect(() => {
     if (!id) {
@@ -136,6 +143,11 @@ export default function Detail() {
     }
 
     setSelectedOpts(initOpts);
+    setShowPopup(true);
+
+    setTimeout(() => {
+      setShowPopup(false);
+    }, 3000);
   };
 
   return (
@@ -158,123 +170,152 @@ export default function Detail() {
       {isLoading || !menu ? (
         <DetailSkeleton category={menu?.category ?? "커피"} />
       ) : (
-        <>
-          <Wrap>
-            {/* 기본 정보 */}
-            <section className="py-5">
-              <div>
+        <main className="flex-1 flex flex-col md:flex-row relative">
+          {/* 이미지 */}
+          <section className="flex-1 p-5 bg-(--frame) flex flex-col">
+            <div className="w-1/2 mx-auto rounded-full p-2 border-5 border-(--accent)">
+              <div className="bg-(--bg) rounded-full p-5">
                 <img
                   src={menu.iconImg}
                   alt={menu.title}
-                  className="object-cover w-1/3 mx-auto"
+                  className="aspect-square object-contain"
                 />
               </div>
+            </div>
 
-              {/* 기본 정보 */}
-              <>
-                <h1 className="text-xl font-bold">{menu.title}</h1>
-                <p className="text-(--text-sub)">{menu.description}</p>
-              </>
+            <div className="py-5">
+              <h1 className="text-3xl font-bold text-(--bg)">{menu.title}</h1>
+              <p className="mt-2 text-sm text-(--text-sub)">
+                {menu.description}
+              </p>
+            </div>
 
-              <div className="flex justify-between items-center">
-                <strong className="text-2xl">{priceFormate(menu.price)}</strong>
-                <div className="flex items-center gap-2 bg-(--bg-disabled) p-2">
-                  <button
-                    type="button"
-                    className="p-2 bg-(--bg)"
-                    disabled={amount <= 1}
-                    onClick={handleDecreaseAmount}>
-                    <Minus />
-                  </button>
-                  <p className="w-5 text-center">{amount}</p>
-                  <button
-                    type="button"
-                    className="p-2 bg-(--bg)"
-                    disabled={amount >= 99}
-                    onClick={handleIncreaseAmount}>
-                    <Plus />
-                  </button>
-                </div>
-              </div>
-            </section>
-
-            {/* 옵션 정보 */}
-            <section>
-              {defaultOpts.map((option) => (
-                <div key={option.id} className="py-5">
-                  <div className="flex justify-between items-center">
-                    <div className="flex items-center gap-4">
-                      <h2>{option.name}</h2>
-                      <span
-                        className={`text-sm p-1 ${option.require ? "border border-(--secondary) bg-(--secondary) text-(--bg)" : "border border-(--secondary) bg-(--bg) text-(--text)"}`}>
-                        {option.require ? "필수" : "선택"}
-                      </span>
-                    </div>
-                    {option.maxSelect > 1 && (
-                      <p className="text-sm text-(--accent) font-bold">
-                        최대 {option.maxSelect}개 선택
-                      </p>
-                    )}
-                  </div>
-
-                  {/* 옵션 */}
-                  <ul className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 mt-2">
-                    {option.labels.map((label, index) => {
-                      const price = option.prices[index];
-                      const selectedOPt = selectedOpts.find(
-                        (opt) => opt.id === option.id,
-                      );
-                      return (
-                        <li key={index}>
-                          <button
-                            type="button"
-                            className={`w-full py-2 border ${selectedOPt?.labels.includes(label) ? "border-(--accent) bg-(--accent)" : "border-(--border) bg-(--bg)"}`}
-                            onClick={() =>
-                              handleSelectOpts(
-                                option.id,
-                                label,
-                                option.maxSelect,
-                                price,
-                              )
-                            }>
-                            <p>{label}</p>
-                            <strong>{option.prices[index]}</strong>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </section>
-          </Wrap>
-
-          <Footer>
-            <div>
-              <h3 className="text-(--text-disabled)">합계금액</h3>
-              <strong className="text-lg">
-                {priceFormate(priceCalculate(menu.price, amount, selectedOpts))}
-                원
+            <div className="mt-auto flex justify-between items-center">
+              <strong className="text-3xl text-(--accent)">
+                {priceFormate(menu.price)}원
               </strong>
+              <div className="flex items-center gap-2 bg-(--secondary) p-2 text-(--bg)">
+                <button
+                  type="button"
+                  className="p-2 bg-(--frame)"
+                  disabled={amount <= 1}
+                  onClick={handleDecreaseAmount}>
+                  <Minus />
+                </button>
+                <p className="w-5 text-center font-bold">{amount}</p>
+                <button
+                  type="button"
+                  className="p-2 bg-(--frame)"
+                  disabled={amount >= 99}
+                  onClick={handleIncreaseAmount}>
+                  <Plus />
+                </button>
+              </div>
             </div>
+          </section>
+          {/* 옵션 */}
+          <section className="flex-1 p-5 flex flex-col">
+            {/* 옵션 title */}
             <div>
-              <button
-                type="button"
-                className="border border-(--bg) bg-(--bg) text-(--cancel) py-2 px-4"
-                onClick={() => {
-                  navigate("/menu");
-                }}>
-                취소
-              </button>
-              <button
-                type="button"
-                className="border border-(--bg) text-(--bg) py-2 px-4 ml-2"
-                onClick={handleAddCart}>
-                담기
-              </button>
+              <h2 className="text-2xl font-bold">옵션을 선택해주세요.</h2>
             </div>
-          </Footer>
-        </>
+
+            {/* 옵션 */}
+            {defaultOpts.map((option) => (
+              <div key={option.id} className="py-2">
+                <div className="flex justify-between items-center">
+                  <div className="flex items-center gap-2">
+                    <h2>{option.name}</h2>
+                    <span
+                      className={`text-sm p-1 ${option.require ? "border border-(--secondary) bg-(--secondary) text-(--bg)" : "border border-(--secondary) bg-(--bg) text-(--text)"}`}>
+                      {option.require ? "필수" : "선택"}
+                    </span>
+                  </div>
+                  {option.maxSelect > 1 && (
+                    <p className="text-sm text-(--accent) font-bold">
+                      최대 {option.maxSelect}개 선택
+                    </p>
+                  )}
+                </div>
+
+                {/* 옵션 */}
+                <ul className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-2 mt-2">
+                  {option.labels.map((label, index) => {
+                    const price = option.prices[index];
+                    const selectedOPt = selectedOpts.find(
+                      (opt) => opt.id === option.id,
+                    );
+                    return (
+                      <li key={index}>
+                        <button
+                          type="button"
+                          className={`w-full py-2 border ${selectedOPt?.labels.includes(label) ? "border-(--accent) bg-(--accent)" : "border-(--border) bg-(--bg)"}`}
+                          onClick={() =>
+                            handleSelectOpts(
+                              option.id,
+                              label,
+                              option.maxSelect,
+                              price,
+                            )
+                          }>
+                          <p>{label}</p>
+                          <strong>
+                            {option.prices[index] > 0
+                              ? `+ ${priceFormate(option.prices[index])}`
+                              : "0"}
+                            원
+                          </strong>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+
+            {/* 메뉴 금액 */}
+            <div className="bg-(--bg) mt-auto flex justify-between items-center py-2">
+              <div>
+                <h3 className="text-(--text-disabled)">합계금액</h3>
+                <strong className="text-lg">
+                  {priceFormate(
+                    priceCalculate(menu.price, amount, selectedOpts),
+                  )}
+                  원
+                </strong>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  className="border border-(--border) text-(--cancel) py-2 px-4"
+                  onClick={() => {
+                    navigate("/menu");
+                  }}>
+                  취소
+                </button>
+                <button
+                  type="button"
+                  className="border border-(--frame) bg-(--frame) text-(--bg) py-2 px-4 ml-2"
+                  onClick={handleAddCart}>
+                  담기
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
+      )}
+      {/* 장바구니 팝업 */}
+      {showPopup && (
+        <article className="absolute w-80 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-(--bg) p-4 flex flex-col items-center border border-(--border)">
+          <div className="p-4 rounded-full bg-(--accent)">
+            <Check />
+          </div>
+          <h3 className="text-lg font-bold text-center mt-4">
+            {menu?.title}
+            <br />
+            장바구니에 담았습니다.
+          </h3>
+        </article>
       )}
     </>
   );
