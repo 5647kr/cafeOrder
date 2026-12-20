@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router";
-import { Footer, Header, Wrap } from "../../components/Common";
+import { Footer, Header } from "../../components/Common";
 import { useEffect, useState } from "react";
 import { fetchOrder } from "../../api/fetchAPI";
 import useCartStore from "../../store/useCartStore";
@@ -55,8 +55,8 @@ export default function Order() {
         <p>주문 완료</p>
       </Header>
 
-      <Wrap>
-        <section className="py-5 w-1/2 flex flex-col items-center mx-auto gap-4">
+      <main className="flex-1">
+        <section className="wrap py-5 w-1/2 flex flex-col items-center mx-auto gap-4">
           <strong className="text-3xl">주문이 완료되었습니다.</strong>
 
           {/* 주요 정보 */}
@@ -125,7 +125,7 @@ export default function Order() {
             </p>
           </div>
         </section>
-      </Wrap>
+      </main>
 
       <Footer>
         <Link
