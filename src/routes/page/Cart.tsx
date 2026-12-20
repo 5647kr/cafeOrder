@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Header, Wrap } from "../../components/Common";
+import { Header } from "../../components/Common";
 import { CircleChevronLeft, ShoppingCart } from "lucide-react";
 import useCartStore from "../../store/useCartStore";
 import { CartItem } from "../../components/CartItem";
@@ -18,9 +18,9 @@ export default function Cart() {
         <p>장바구니</p>
       </Header>
 
-      <Wrap>
+      <main className="flex-1">
         {cartMenu.length > 0 ? (
-          <section className="py-5">
+          <section className="wrap py-5">
             <ul className="flex flex-col gap-2">
               {cartMenu.map((menu) => (
                 <li key={menu.id}>
@@ -30,7 +30,7 @@ export default function Cart() {
             </ul>
           </section>
         ) : (
-          <section className="mt-30">
+          <section className="wrap mt-30">
             <div className="flex flex-col items-center">
               {/* 이모티콘 */}
               <div className="p-10 bg-(--bg-disabled) text-(--text-sub) rounded-full">
@@ -51,7 +51,7 @@ export default function Cart() {
             </div>
           </section>
         )}
-      </Wrap>
+      </main>
 
       <OrderFooter />
     </>
